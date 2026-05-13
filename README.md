@@ -1,0 +1,2 @@
+# korail-auto
+automated ticketing
