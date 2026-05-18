@@ -8,7 +8,7 @@
     "dev": "tsx watch src/server/index.ts",
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "start": "node dist/server/index.js",
+    "start": "node dist/src/server/index.js",
     "db:check": "tsx src/scripts/check-db.ts",
     "db:generate": "drizzle-kit generate",
     "db:push": "drizzle-kit push"

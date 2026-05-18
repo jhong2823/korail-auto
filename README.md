@@ -21,6 +21,7 @@ KTX 취소표 감지 및 예매 보조 앱의 새 출발점입니다.
 - Drizzle ORM 기반 MySQL 스키마 초안
 - 실제 코레일 연동 전 테스트 가능한 mock availability provider
 - 감시 요청 생성, 미리 조회, 취소용 `watch` 라우터 초안
+- 푸시 토큰 등록, 조회, 비활성화용 `devices` 라우터 초안
 
 ## 주요 명령
 
@@ -118,3 +119,10 @@ curl http://127.0.0.1:3000/health
 3. 폴링 워커를 별도 프로세스 또는 cron/queue 기반으로 분리합니다.
 4. 알림 발송 provider를 붙이고 `notification_logs`와 연동합니다.
 5. Expo 앱에서 watch API와 알림 토큰 등록 API를 호출합니다.
+
+## tRPC 라우터
+
+- `watch.create`, `watch.list`, `watch.get`, `watch.previewAvailability`, `watch.cancel`
+- `devices.register`, `devices.list`, `devices.disable`
+- `notifications.list`
+- `stations.list`, `system.health`, `system.database`

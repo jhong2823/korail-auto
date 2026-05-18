@@ -88,6 +88,7 @@ export class DrizzleWatchRepository implements WatchRepository {
   async recordNotification(
     input: Omit<NotificationLogRecord, "id" | "createdAt" | "sentAt">,
   ): Promise<NotificationLogRecord> {
+    const { availabilityEventId, ...notificationInput } = input;
     const notification: NotificationLogRecord = {
       id: randomUUID(),
       createdAt: new Date(),
@@ -95,15 +96,27 @@ export class DrizzleWatchRepository implements WatchRepository {
       ...input,
     };
 
-    await db.insert(notificationLogs).values(notification);
+    await db.insert(notificationLogs).values({
+      ...notificationInput,
+      id: notification.id,
+      seatAvailabilityEventId: availabilityEventId,
+      createdAt: notification.createdAt,
+      sentAt: notification.sentAt,
+    });
+
     return notification;
   }
 
   async listNotifications(userId: number): Promise<NotificationLogRecord[]> {
-    return db
+    const rows = await db
       .select()
       .from(notificationLogs)
       .where(eq(notificationLogs.userId, userId))
       .orderBy(desc(notificationLogs.createdAt));
+
+    return rows.map(({ seatAvailabilityEventId, ...notification }) => ({
+      ...notification,
+      availabilityEventId: seatAvailabilityEventId,
+    }));
   }
 }
