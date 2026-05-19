@@ -48,6 +48,7 @@ export type NotificationLogRecord = {
 export interface WatchRepository {
   createWatchRequest(input: CreateWatchRequestInput): Promise<WatchRequestRecord>;
   listWatchRequests(userId: number): Promise<WatchRequestRecord[]>;
+  listActiveWatchRequests(limit: number): Promise<WatchRequestRecord[]>;
   getWatchRequest(userId: number, id: string): Promise<WatchRequestRecord | null>;
   updateWatchRequestStatus(userId: number, id: string, status: WatchRequestStatus): Promise<WatchRequestRecord | null>;
   recordAvailabilityEvents(watchRequest: WatchRequestRecord, trains: AvailableTrain[]): Promise<AvailabilityEventRecord[]>;

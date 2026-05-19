@@ -3,7 +3,7 @@ import { TRPCError } from "@trpc/server";
 
 import { protectedProcedure, router } from "../_core/trpc.js";
 import { watchRepository } from "../repositories/index.js";
-import { MockAvailabilityProvider } from "../services/availability-provider.js";
+import { createAvailabilityProvider } from "../services/availability-provider-factory.js";
 import { WatchService } from "../services/watch-service.js";
 
 const watchInput = z.object({
@@ -16,7 +16,7 @@ const watchInput = z.object({
   seatType: z.enum(["standard", "first", "any"]).default("any"),
 });
 
-const watchService = new WatchService(watchRepository, new MockAvailabilityProvider());
+const watchService = new WatchService(watchRepository, createAvailabilityProvider());
 
 export const watchRouter = router({
   create: protectedProcedure.input(watchInput).mutation(({ ctx, input }) => watchService.create(ctx.user.id, input)),
@@ -34,6 +34,8 @@ export const watchRouter = router({
   }),
 
   previewAvailability: protectedProcedure.input(watchInput).query(({ input }) => watchService.preview(input)),
+
+  pollNow: protectedProcedure.mutation(() => watchService.pollActiveWatches()),
 
   cancel: protectedProcedure.input(z.object({ id: z.string().min(1) })).mutation(async ({ ctx, input }) => {
     const watchRequest = await watchRepository.updateWatchRequestStatus(ctx.user.id, input.id, "cancelled");

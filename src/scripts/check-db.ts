@@ -1,4 +1,8 @@
-import { pingDatabase } from "../db/client.js";
+import { pingDatabase, pool } from "../db/client.js";
 
-await pingDatabase();
-console.log("MySQL connection OK");
+try {
+  await pingDatabase();
+  console.log("MySQL connection OK");
+} finally {
+  await pool.end();
+}

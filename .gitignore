@@ -17,6 +17,13 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
+# Local exploration artifacts
+korail-poc.png
+korail-search-poc.png
+src/scripts/korail-browser-poc.ts
+src/scripts/korail-search-poc.ts
+docs/handoff-*.md
+
 # OS/editor files
 .DS_Store
 .vscode/

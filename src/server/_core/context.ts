@@ -10,10 +10,13 @@ export type Context = {
 };
 
 export function createContext({ req }: CreateExpressContextOptions): Context {
+  const adminToken = process.env.ADMIN_TOKEN;
+  const requestAdminToken = req.header("x-admin-token");
+  const authorized = !adminToken || requestAdminToken === adminToken;
   const userIdHeader = req.header("x-dev-user-id");
   const userId = userIdHeader ? Number.parseInt(userIdHeader, 10) : Number.NaN;
 
   return {
-    user: Number.isInteger(userId) ? { id: userId, role: "user" } : null,
+    user: authorized && Number.isInteger(userId) ? { id: userId, role: "user" } : null,
   };
 }

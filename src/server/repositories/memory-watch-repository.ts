@@ -35,6 +35,13 @@ export class MemoryWatchRepository implements WatchRepository {
       .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
   }
 
+  async listActiveWatchRequests(limit: number): Promise<WatchRequestRecord[]> {
+    return [...this.watchRequests.values()]
+      .filter((watchRequest) => watchRequest.status === "active")
+      .sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime())
+      .slice(0, limit);
+  }
+
   async getWatchRequest(userId: number, id: string): Promise<WatchRequestRecord | null> {
     const watchRequest = this.watchRequests.get(id);
 

@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 
-import { and, desc, eq } from "drizzle-orm";
+import { and, asc, desc, eq } from "drizzle-orm";
 
 import { db } from "../../db/client.js";
 import { notificationLogs, seatAvailabilityEvents, watchRequests } from "../../db/schema.js";
@@ -36,6 +36,15 @@ export class DrizzleWatchRepository implements WatchRepository {
       .from(watchRequests)
       .where(eq(watchRequests.userId, userId))
       .orderBy(desc(watchRequests.createdAt));
+  }
+
+  async listActiveWatchRequests(limit: number): Promise<WatchRequestRecord[]> {
+    return db
+      .select()
+      .from(watchRequests)
+      .where(eq(watchRequests.status, "active"))
+      .orderBy(asc(watchRequests.createdAt))
+      .limit(limit);
   }
 
   async getWatchRequest(userId: number, id: string): Promise<WatchRequestRecord | null> {
